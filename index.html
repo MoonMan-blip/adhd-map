@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Project Map</title>
+<meta name="theme-color" content="#0f1115" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Project Map" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#20242d;--text:#eef1f5;--muted:#9aa4b2;--line:#313744;--accent:#7aa2ff;--ok:#44c47a;--warn:#f0b84f;--bad:#ee6b6e;--hold:#9b8cff}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);z-index:5}h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}.wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.form{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:12px;color:var(--muted)}input,select,textarea,button{width:100%;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);padding:10px;font:inherit}textarea{min-height:74px;resize:vertical}button{cursor:pointer;background:var(--accent);border:0;color:#071022;font-weight:700;touch-action:manipulation}.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3a171b;color:#ffd9db;border:1px solid #653035}.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:410px;padding:10px}.col h2{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}.count{color:var(--muted);font-weight:500}.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}.card h3{font-size:14px;margin:0 0 7px}.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:var(--muted)}.prio-High{border-color:var(--bad);color:#ffc7c9}.prio-Medium{border-color:var(--warn);color:#ffe0a0}.prio-Low{border-color:var(--ok);color:#bff2d2}.next{font-size:13px;color:#dce6ff;border-left:3px solid var(--accent);padding-left:8px;margin-top:8px}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:6px;margin-top:10px}.actions button{padding:7px;font-size:12px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar input{max-width:320px}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.node{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2);min-height:86px}.node b{display:block;font-size:13px;margin-bottom:6px}.node.Ready{box-shadow:inset 0 0 0 2px var(--accent)}.node.Doing{box-shadow:inset 0 0 0 2px var(--warn)}.node.Done{box-shadow:inset 0 0 0 2px var(--ok)}.node.Blocked{box-shadow:inset 0 0 0 2px var(--bad)}.node.Parked{box-shadow:inset 0 0 0 2px var(--hold)}.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{width:auto;padding:9px 12px}.hidden{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{font-size:20px}.footer{padding:12px 16px;color:var(--muted);font-size:12px}@media(max-width:900px){header{align-items:flex-start;flex-direction:column;padding:14px 14px}.wrap{grid-template-columns:1fr;padding:10px}.board{grid-template-columns:1fr;overflow-x:visible}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column;align-items:stretch}.toolbar input{max-width:none}.tabs{position:sticky;top:78px;z-index:4;background:var(--bg);padding:8px 0}.row{grid-template-columns:1fr}.actions button{min-height:40px}input,select,textarea,button{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div><h1>Project Map</h1><div class="sub">Capture ideas without letting them hijack the day. Pick one next action per project.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="installBtn" class="ghost" style="display:none" onclick="installApp()">Install app</button><button class="ghost" onclick="exportData()">Export backup</button></div></header>
+<div class="wrap">
+<section class="panel">
+  <h2 style="margin:0 0 12px;font-size:16px">Add / edit project</h2>
+  <form class="form" id="form">
+    <input type="hidden" id="id">
+    <div><label>Project name</label><input id="name" required placeholder="Printer table sliding top"></div>
+    <div class="row"><div><label>Status</label><select id="status"><option>Ready</option><option>Doing</option><option>Blocked</option><option>Parked</option><option>Done</option></select></div><div><label>Priority</label><select id="priority"><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+    <div class="row"><div><label>Time estimate</label><input id="time" placeholder="1.5 hr"></div><div><label>Area</label><input id="area" placeholder="Shop / house / CAD"></div></div>
+    <div><label>Next physical action</label><input id="next" placeholder="Measure printer table width"></div>
+    <div><label>Blocker / waiting on</label><input id="blocker" placeholder="Magnets arriving"></div>
+    <div><label>Notes</label><textarea id="notes" placeholder="Constraints, hardware, rough idea..."></textarea></div>
+    <button type="submit">Save project</button>
+    <button type="button" class="ghost" onclick="clearForm()">Clear</button>
+  </form>
+</section>
+<main>
+  <div class="tabs"><button class="tab ghost" onclick="showTab('board')">Board</button><button class="tab ghost" onclick="showTab('map')">Map</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="toolbar"><input id="search" placeholder="Search projects..." oninput="render()"><button class="ghost" onclick="seedDefaults()">Load your current projects</button><button class="danger" onclick="resetAll()">Reset</button></div>
+  <section id="boardView" class="board"></section>
+  <section id="mapView" class="panel hidden"><h2 style="font-size:16px;margin-top:0">Visual map</h2><div class="map" id="map"></div></section>
+</main>
+</div>
+<div class="footer">Data saves locally in this browser using localStorage. Export a backup before clearing browser data.</div>
+<script>
+const statuses=['Ready','Doing','Blocked','Parked','Done'];
+let projects=JSON.parse(localStorage.getItem('projectMap.v1')||'[]');
+function save(){localStorage.setItem('projectMap.v1',JSON.stringify(projects));render()}
+function seedDefaults(){
+ projects=[
+  {id:crypto.randomUUID(),name:'Hang hats on wall',status:'Ready',priority:'High',time:'1–1.5 hr',area:'House',next:'Lay out mounts, mark wall, install all mounts',blocker:'',notes:'Custom mounts are already built.'},
+  {id:crypto.randomUUID(),name:'Patio umbrella mount final ASA-CF',status:'Doing',priority:'High',time:'Revision + print',area:'CAD / printer',next:'Make minor revision, slice ASA-CF, start final print',blocker:'',notes:'Design is mostly finished; needs final material print.'},
+  {id:crypto.randomUUID(),name:'SpaceMouse',status:'Doing',priority:'High',time:'Open-ended',area:'Electronics',next:'Confirm board flashes and sensor/button response',blocker:'Troubleshooting',notes:'Keep on list until working.'},
+  {id:crypto.randomUUID(),name:'X1C exhaust',status:'Blocked',priority:'Medium',time:'30–60 min install',area:'Printer',next:'Install magnets when they arrive',blocker:'Waiting on magnets',notes:'Parts printed.'},
+  {id:crypto.randomUUID(),name:'Desk cable management',status:'Ready',priority:'Medium',time:'2–3 hr',area:'Desk',next:'Take before photo, unplug one zone, route power first',blocker:'',notes:'Bothersome visual clutter; avoid starting unless enough time.'},
+  {id:crypto.randomUUID(),name:'Printer table sliding top system',status:'Parked',priority:'Medium',time:'Explore only',area:'Shop / CAD',next:'Measure printer footprint and table depth',blocker:'Concept stage',notes:'Goal: pull printers out, organize exhaust, improve access.'},
+  {id:crypto.randomUUID(),name:'Laundry basket hallway hangers',status:'Parked',priority:'Low',time:'Simple design',area:'House',next:'Measure basket lip and hallway mounting space',blocker:'Concept stage',notes:'Keep simple. Do not overbuild.'}
+ ]; save();
+}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const filtered=projects.filter(p=>[p.name,p.status,p.priority,p.area,p.next,p.blocker,p.notes].join(' ').toLowerCase().includes(q));
+ document.getElementById('stats').innerHTML=[['Total',projects.length],['Doing',projects.filter(p=>p.status==='Doing').length],['Blocked',projects.filter(p=>p.status==='Blocked').length],['Done',projects.filter(p=>p.status==='Done').length]].map(s=>`<div class="stat"><div class="small">${s[0]}</div><b>${s[1]}</b></div>`).join('');
+ document.getElementById('boardView').innerHTML=statuses.map(st=>`<div class="col"><h2>${st}<span class="count">${filtered.filter(p=>p.status===st).length}</span></h2>${filtered.filter(p=>p.status===st).map(card).join('')}</div>`).join('');
+ document.getElementById('map').innerHTML=filtered.map(p=>`<div class="node ${p.status}"><b>${esc(p.name)}</b><span class="tag prio-${p.priority}">${p.priority}</span><div class="small" style="margin-top:8px">${esc(p.status)} · ${esc(p.area||'No area')}</div></div>`).join('');
+}
+function card(p){return `<article class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag prio-${p.priority}">${p.priority}</span><span class="tag">${p.time||'No estimate'}</span><span class="tag">${p.area||'No area'}</span></div>${p.next?`<div class="next">${esc(p.next)}</div>`:''}${p.blocker?`<p class="small"><b>Blocker:</b> ${esc(p.blocker)}</p>`:''}${p.notes?`<p class="small">${esc(p.notes)}</p>`:''}<div class="actions"><button class="ghost" onclick="edit('${p.id}')">Edit</button><button class="ghost" onclick="move('${p.id}',1)">Move →</button><button class="danger" onclick="del('${p.id}')">Delete</button></div></article>`}
+function esc(s){return String(s||'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+document.getElementById('form').onsubmit=e=>{e.preventDefault();const id=document.getElementById('id').value||crypto.randomUUID();const p={id,name:name.value.trim(),status:status.value,priority:priority.value,time:time.value.trim(),area:area.value.trim(),next:next.value.trim(),blocker:blocker.value.trim(),notes:notes.value.trim()};projects=projects.filter(x=>x.id!==id).concat(p);clearForm();save()};
+function edit(id){const p=projects.find(x=>x.id===id);['id','name','status','priority','time','area','next','blocker','notes'].forEach(k=>document.getElementById(k).value=p[k]||'');window.scrollTo({top:0,behavior:'smooth'})}
+function move(id,dir){const p=projects.find(x=>x.id===id);let i=statuses.indexOf(p.status);p.status=statuses[Math.min(statuses.length-1,Math.max(0,i+dir))];save()}
+function del(id){projects=projects.filter(p=>p.id!==id);save()}
+function clearForm(){document.getElementById('form').reset();document.getElementById('id').value=''}
+function resetAll(){if(confirm('Delete all projects from this browser?')){projects=[];save()}}
+function showTab(t){document.getElementById('boardView').classList.toggle('hidden',t!=='board');document.getElementById('mapView').classList.toggle('hidden',t!=='map')}
+function exportData(){const blob=new Blob([JSON.stringify(projects,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-map-backup.json';a.click()}
+if(!projects.length) seedDefaults(); else render();
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBtn').style.display='block'});
+async function installApp(){if(!installPrompt){alert('On iPhone: open in Safari, tap Share, then Add to Home Screen.');return} installPrompt.prompt(); await installPrompt.userChoice; installPrompt=null; document.getElementById('installBtn').style.display='none'}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script>
+</body>
+</html>

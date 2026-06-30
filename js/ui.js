@@ -1,5 +1,7 @@
 import {statuses} from './storage.js';
-import {formatSeconds,pctFor} from './timers.js';
+
+function formatSeconds(total){total=Math.max(0,Math.floor(total));const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;if(h>0)return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function pctFor(obj){const total=obj.total||obj.minutes*60||1;const done=Math.max(0,total-(obj.remaining||0));return obj.done?100:Math.min(100,Math.round(done/total*100))}
 
 export function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 export function formatTime(){document.getElementById('currentTime').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}

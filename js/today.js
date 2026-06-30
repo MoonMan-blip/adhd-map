@@ -17,7 +17,7 @@ export function cyclePlanItemType(id){const types=['Later','Right Now','Running'
 export function movePlanItem(id,dir){const i=today.plan.findIndex(x=>x.id===id);const next=i+dir;if(i<0||next<0||next>=today.plan.length)return;[today.plan[i],today.plan[next]]=[today.plan[next],today.plan[i]];saveToday()}
 export function deletePlanItem(id){today.plan=today.plan.filter(x=>x.id!==id);saveToday()}
 export function applyPlanToToday(){
-  const rows=today.plan.map(item=>({...item,title:item.title.trim()})).filter(item=>item.title);
+  const rows=planRows();
   if(!rows.length)return;
   const firstNow=rows.find(item=>item.type==='Right Now');
   if(firstNow)today.now={title:firstNow.title,minutes:25,remaining:1500,total:1500,running:false,end:null,done:false};
@@ -27,7 +27,16 @@ export function applyPlanToToday(){
   if(later.length){today.training=later.join(' · ');today.trainingDone=false}
   rows.filter(item=>item.type==='Waiting').forEach(item=>{if(!today.attention.includes(item.title))today.attention.push(item.title)});
   today.plan=today.plan.filter(item=>!item.title.trim());
+  if(Array.isArray(today.planned))today.planned=today.planned.filter(item=>!String(item.name||item.title||'').trim());
   saveToday();
+}
+function planRows(){
+  const currentPlan=Array.isArray(today.plan)?today.plan:[];
+  const legacyPlan=Array.isArray(today.planned)?today.planned:[];
+  return [...currentPlan,...legacyPlan].map(item=>({id:item.id,title:String(item.title||item.name||'').trim(),type:normalizePlanType(item.type)})).filter(item=>item.title);
+}
+function normalizePlanType(type){
+  return ({action:'Right Now',running:'Running',errand:'Next Stop',later:'Later',waiting:'Waiting'}[type]||type||'Later');
 }
 export function toggleFocus(id,checked){const f=today.focus.find(x=>x.id===id);if(f)f.done=checked;saveToday()}
 export function removeFocus(id){today.focus=today.focus.filter(f=>f.id!==id);saveToday()}

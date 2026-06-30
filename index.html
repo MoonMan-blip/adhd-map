@@ -1,123 +1,548 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Project Map</title>
-<meta name="theme-color" content="#0f1115" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Project Map" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icons/icon-192.png" />
-<link rel="stylesheet" href="css/app.css" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Focus Map</title>
+<meta name="theme-color" content="#0f1115"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Focus Map"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icons/icon-192.png"/>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#20242d;--panel3:#0d1019;--text:#eef1f5;--muted:#9aa4b2;--line:#313744;--accent:#7aa2ff;--ok:#44c47a;--warn:#f0b84f;--bad:#ee6b6e;--hold:#9b8cff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;background:rgba(15,17,21,.95);backdrop-filter:blur(10px)}
+h1{font-size:19px;font-weight:800}
+.sub{color:var(--muted);font-size:12px;margin-top:2px}
+.main{max-width:820px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:6px;margin-bottom:16px;position:sticky;top:65px;z-index:9;background:var(--bg);padding:8px 0}
+.tab{padding:8px 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;font:inherit;font-size:14px;font-weight:600;touch-action:manipulation;transition:all .15s}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#071022}
+button{cursor:pointer;font:inherit;border-radius:10px;border:1px solid var(--line);padding:9px 14px;touch-action:manipulation;background:var(--panel2);color:var(--text);transition:opacity .1s}
+button:active{opacity:.75}
+.bp{background:var(--accent);border-color:var(--accent);color:#071022;font-weight:800}
+.bo{background:#17351f;color:#c9f7d9;border-color:#295e37}
+.bd{background:#3a171b;color:#ffd9db;border-color:#653035}
+.bs{padding:6px 11px;font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+/* Focus card */
+.focus-card{background:var(--panel3);border:2px solid var(--accent);border-radius:20px;padding:20px 22px;margin-bottom:14px}
+.focus-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.focus-label::before{content:'◉';font-size:8px}
+.focus-title{font-size:22px;font-weight:800;line-height:1.2;margin-bottom:4px}
+.focus-hint{color:var(--muted);font-size:13px;margin-bottom:10px}
+.timer-big{font-size:54px;font-weight:900;letter-spacing:-2px;color:var(--text);margin:6px 0 2px;font-variant-numeric:tabular-nums;line-height:1}
+.pb{height:8px;border-radius:99px;background:#10131a;border:1px solid var(--line);overflow:hidden;margin:8px 0}
+.pb span{display:block;height:100%;width:0;border-radius:99px;background:var(--ok);transition:width .3s}
+.pb.a span{background:var(--accent)}
+.f-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.f-actions button{flex:1;min-width:80px}
+/* Task list */
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.ph h3{font-size:15px;font-weight:700}
+.task-list{display:grid;gap:7px}
+.task-item{display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border-color .15s}
+.task-item.faded{opacity:.38}
+.task-item.is-drag{opacity:.45;border-color:var(--accent)}
+.task-item.drag-on{border-color:var(--accent);background:#181d2b}
+.drag-h{cursor:grab;color:var(--muted);font-size:15px;user-select:none;flex-shrink:0;padding:0 2px}
+.chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);background:#10131a;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk.on{background:var(--ok);border-color:var(--ok)}
+.chk.on::after{content:'✓';color:#0c1d11;font-weight:900;font-size:11px}
+.task-body{flex:1;min-width:0}
+.task-name{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-name.stk{text-decoration:line-through;color:var(--muted)}
+.tbadge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.tbadge.live{border-color:var(--warn);color:var(--warn)}
+.tbadge.done{border-color:var(--ok);color:var(--ok);opacity:.7}
+/* Stats chips */
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;color:var(--muted)}
+.chip b{color:var(--text)}
+/* Day progress */
+.day-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.day-pct{font-size:28px;font-weight:900}
+.day-lbl{color:var(--muted);font-size:13px}
+.day-acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.day-acts button{flex:1}
+/* Projects */
+.proj-grid{display:grid;gap:10px}
+.proj-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.proj-card.sA{border-color:var(--accent)}
+.proj-card.sP{border-color:var(--hold)}
+.proj-card.sD{border-color:var(--ok);opacity:.62}
+.proj-bar{height:4px;background:#10131a}
+.proj-bar span{display:block;height:100%;background:var(--accent);transition:width .3s}
+.proj-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;gap:12px}
+.proj-name{font-size:15px;font-weight:700;margin-bottom:3px}
+.proj-meta{font-size:12px;color:var(--muted)}
+.proj-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pct-n{font-size:20px;font-weight:900}
+.badge{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.bA{background:#1a2545;color:var(--accent)}
+.bP{background:#1f1a30;color:var(--hold)}
+.bD{background:#17351f;color:var(--ok)}
+.chev{font-size:11px;color:var(--muted);transition:transform .2s;display:inline-block}
+.chev.open{transform:rotate(180deg)}
+.proj-tasks{padding:10px 16px 14px;border-top:1px solid var(--line);display:none}
+.proj-tasks.open{display:block}
+.proj-task{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.proj-task:last-child{border-bottom:none}
+.pt-title{flex:1;font-size:13px}
+.pt-title.done{text-decoration:line-through;color:var(--muted)}
+.proj-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.proj-acts button{flex:1}
+.proj-acts select{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer}
+/* Empty */
+.empty{text-align:center;padding:36px 20px;color:var(--muted);font-size:14px;line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:600px){
+  header{padding:12px 14px}
+  .main{padding:10px}
+  .timer-big{font-size:42px}
+  .focus-title{font-size:19px}
+  .task-name{white-space:normal}
+  input,select,textarea,button{font-size:16px}
+  .tabs{top:60px}
+}
+</style>
 </head>
 <body>
-<header><div><h1>Project Map</h1><div class="sub">Projects live separately. Today is for what deserves attention now.</div></div><div class="header-actions"><button id="installBtn" class="ghost install-hidden" onclick="installApp()">Install app</button><button class="ghost" onclick="exportData()">Export backup</button></div></header>
-<div class="wrap">
-<section class="panel">
-  <h2 class="panel-title">Add / edit project</h2>
-  <form class="form" id="form">
-    <input type="hidden" id="id">
-    <div><label>Project name</label><input id="name" required placeholder="Printer table sliding top"></div>
-    <div class="row"><div><label>Status</label><select id="status"><option>Ready</option><option>Doing</option><option>Blocked</option><option>Parked</option><option>Done</option></select></div><div><label>Priority</label><select id="priority"><option>High</option><option>Medium</option><option>Low</option></select></div></div>
-    <div class="row"><div><label>Time estimate</label><input id="time" placeholder="1.5 hr"></div><div><label>Area</label><input id="area" placeholder="Shop / house / CAD"></div></div>
-    <div><label>Next physical action</label><input id="next" placeholder="Measure printer table width"></div>
-    <div><label>Blocker / waiting on</label><input id="blocker" placeholder="Magnets arriving"></div>
-    <div><label>Notes</label><textarea id="notes" placeholder="Constraints, hardware, rough idea..."></textarea></div>
-    <button type="submit">Save project</button>
-    <button type="button" class="ghost" onclick="clearForm()">Clear</button>
-  </form>
-</section>
-<main>
-  <div class="tabs"><button class="tab ghost" onclick="showTab('today')">Today</button><button class="tab ghost" onclick="showTab('board')">Board</button><button class="tab ghost" onclick="showTab('map')">Map</button></div>
-  <div class="stats" id="stats"></div>
-  <div class="toolbar"><input id="search" placeholder="Search projects..." oninput="render()"><button class="ghost" onclick="seedDefaults()">Load your current projects</button><button class="danger" onclick="resetAll()">Reset projects</button></div>
+<header>
+  <div>
+    <h1>Focus Map</h1>
+    <div class="sub" id="hDate"></div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button id="installBtn" style="display:none" onclick="installApp()">Install</button>
+    <button onclick="exportData()">Export</button>
+  </div>
+</header>
 
-  <section id="todayView" class="panel">
-    <div class="today-grid">
-      <div class="today-section now mission-strip">
-        <h2>Mission Control <span class="small" id="currentTime"></span></h2>
-        <div class="mission">
-          <div class="mission-card"><div class="small">Now</div><b id="missionNow">Swim</b></div>
-          <div class="mission-card"><div class="small">Running</div><b id="missionRunning">0 active</b></div>
-          <div class="mission-card"><div class="small">Attention</div><b id="missionAttention">0 items</b></div>
-          <div class="mission-card"><div class="small">Today</div><b id="missionPct">0%</b><div class="progressbar"><span id="missionProgressBar"></span></div></div>
-        </div>
+<div class="main">
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('today',this)">Today</button>
+    <button class="tab" onclick="showTab('projects',this)">Projects</button>
+  </div>
+
+  <!-- TODAY -->
+  <section id="todayTab">
+    <div class="focus-card">
+      <div class="focus-label">Focus Now</div>
+      <div class="focus-title" id="fTitle">Add a task to get started</div>
+      <div class="focus-hint" id="fHint"></div>
+      <div class="timer-big" id="fTimer"></div>
+      <div class="pb a" id="fBarWrap" style="display:none"><span id="fBar"></span></div>
+      <div class="f-actions" id="fActions"></div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="panel">
+      <div class="ph">
+        <h3>Today's Queue</h3>
+        <button class="bp bs" onclick="addTask()">+ Add task</button>
       </div>
+      <div id="taskList" class="task-list"></div>
+      <div id="taskEmpty" class="empty hidden">Nothing here yet.<br>Tap <b>+ Add task</b> to start.</div>
+    </div>
 
-      <div class="today-section now right-now-section">
-        <h2>Right Now <button class="ghost compact-action" onclick="editNow()">Edit</button></h2>
-        <article class="card right-now-card">
-          <div class="right-now-main">
-            <div>
-              <div class="small">Current action</div>
-              <h3 id="nowTitle">Swim</h3>
-              <div class="small" id="nowSub">Estimated 45 min</div>
-            </div>
-            <div id="nowTimer" class="timer-display">45:00</div>
-          </div>
-          <div class="progressbar process-progress"><span id="nowBar"></span></div>
-          <div class="actions action-row-compact"><button class="ghost" onclick="startTimer('now')">Start</button><button class="ghost" onclick="pauseTimer('now')">Pause</button><button class="ghost" onclick="resetTimer('now')">Reset</button><button onclick="completeItem('nowDone')">Complete</button></div>
-        </article>
+    <div class="panel">
+      <div class="day-row">
+        <div class="day-lbl" id="dayLbl">0 of 0 complete</div>
+        <div class="day-pct" id="dayPct">0%</div>
       </div>
-
-      <div class="today-section capture-section">
-        <h2>Morning Brain Dump</h2>
-        <div class="brain-dump"><textarea id="brainDump" placeholder="Paste today's messy list here. Example: swim, battery, coffee, dog food, bread, run later"></textarea><button onclick="buildTodayFromDump()">Build Today</button><div class="small">This creates errands/running items from loose text. Basic local parser for now.</div></div>
-      </div>
-
-      <div class="today-section plan-section">
-        <h2>Plan Builder <button class="ghost compact-action" onclick="addPlanItem()">Add item</button></h2>
-        <div class="plan-list" id="planList"></div>
-        <div class="actions plan-actions"><button type="button" onclick="applyPlanToToday()">Apply plan to Today</button></div>
-      </div>
-
-      <div class="today-section now">
-        <h2>Today's Focus <button class="ghost compact-action" onclick="addSuggestedFocus()">Add suggested</button></h2>
-        <div class="small">Pulled from projects. This is the bridge between the stored map and today's execution.</div>
-        <div class="focus-grid focus-grid-spaced" id="focusGrid"></div>
-      </div>
-
-      <div class="today-section running">
-        <h2>Running <button class="ghost compact-action" onclick="addProcessPrompt()">Add running item</button></h2>
-        <div class="running-grid" id="runningGrid"></div>
-      </div>
-
-      <div class="today-section attn hidden" id="attentionSection">
-        <h2>Attention Required <button class="ghost compact-action" onclick="clearAttention()">Clear timer alerts</button></h2>
-        <div id="attentionList"></div>
-      </div>
-
-      <div class="today-section next-stop">
-        <h2>Next Stop</h2>
-        <div class="card">
-          <h3>Town Trip</h3>
-          <div class="small">One outing. Multiple completions.</div>
-          <div id="errandList"></div>
-          <div class="actions"><button class="ghost" onclick="addErrandPrompt()">Add errand</button><button class="ghost" onclick="resetErrands()">Reset errands</button></div>
-        </div>
-      </div>
-
-      <div class="today-section later">
-        <h2>Later Today</h2>
-        <article class="card"><h3>TrainingPeaks</h3><div class="small">Workout sync coming soon. Manual placeholder for now.</div><div class="actions"><button class="ghost" onclick="setTrainingPrompt()">Set workout</button><button onclick="completeItem('trainingDone')">Complete</button></div><div class="next" id="trainingText">No workout loaded.</div></article>
-      </div>
-
-      <div class="today-section">
-        <h2>Today Progress</h2>
-        <div class="small" id="todayProgressText">Today progress: 0%</div>
-        <div class="progressbar"><span id="todayProgressBar"></span></div>
-        <div class="actions"><button class="ghost" onclick="resetTodayOnly()">Reset today</button><button class="ok" onclick="completeDay()">Mark day complete</button></div>
+      <div class="pb"><span id="dayBar"></span></div>
+      <div class="day-acts">
+        <button onclick="resetDayConfirm()">Reset day</button>
+        <button class="bo" onclick="markAllDone()">Mark all done</button>
       </div>
     </div>
   </section>
 
-  <section id="boardView" class="board hidden"></section>
-  <section id="mapView" class="panel hidden"><h2 class="map-title">Visual map</h2><div class="map" id="map"></div></section>
-</main>
+  <!-- PROJECTS -->
+  <section id="projectsTab" class="hidden">
+    <div class="ph" style="margin-bottom:16px">
+      <div>
+        <h3>Your Projects</h3>
+        <div style="color:var(--muted);font-size:13px;margin-top:2px">Tap a project to see tasks and progress</div>
+      </div>
+      <button class="bp" onclick="addProject()">+ New project</button>
+    </div>
+    <div id="projGrid" class="proj-grid"></div>
+    <div id="projEmpty" class="empty hidden">No projects yet.<br>Add one above.</div>
+  </section>
 </div>
-<div class="footer">Data saves locally in this browser using localStorage. Export a backup before clearing browser data.</div>
-<script type="module" src="js/app.js"></script>
+
+<script>
+/* Utilities */
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function fmt(t){t=Math.max(0,Math.floor(t));const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return h?`${h}:${p2(m)}:${p2(s)}`:`${p2(m)}:${p2(s)}`}
+function p2(n){return String(n).padStart(2,'0')}
+function setDate(){const el=document.getElementById('hDate');if(el)el.textContent=new Date().toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})}
+
+/* Data */
+let tasks=JSON.parse(localStorage.getItem('fm.tasks.v2')||'[]');
+let projects=JSON.parse(localStorage.getItem('fm.projects.v2')||'null')||seedProjects();
+let openSet={};
+let timers={};
+
+function seedProjects(){
+  return [
+    {id:uid(),name:'Patio umbrella mount',status:'Active',area:'CAD / Printer',notes:'Final ASA-CF print, minor revision needed',tasks:[
+      {id:uid(),title:'Minor CAD revision',done:false},
+      {id:uid(),title:'Slice with ASA-CF profile',done:false},
+      {id:uid(),title:'Start final print',done:false},
+    ]},
+    {id:uid(),name:'SpaceMouse',status:'Active',area:'Electronics',notes:'Confirm flashing and sensor response',tasks:[
+      {id:uid(),title:'Flash firmware',done:false},
+      {id:uid(),title:'Test sensor response',done:false},
+      {id:uid(),title:'Test button mapping',done:false},
+    ]},
+    {id:uid(),name:'X1C exhaust mod',status:'Parked',area:'Printer',notes:'Parts printed — waiting on magnets',tasks:[
+      {id:uid(),title:'Wait for magnets to arrive',done:false},
+      {id:uid(),title:'Install magnets',done:false},
+      {id:uid(),title:'Test exhaust seal',done:false},
+    ]},
+    {id:uid(),name:'Desk cable management',status:'Active',area:'Desk',notes:'Pick a 2-3 hr window, take before photo first',tasks:[
+      {id:uid(),title:'Take before photo',done:false},
+      {id:uid(),title:'Route power cables first',done:false},
+      {id:uid(),title:'Route data cables',done:false},
+      {id:uid(),title:'Label and tidy',done:false},
+    ]},
+    {id:uid(),name:'Printer table sliding top',status:'Parked',area:'Shop / CAD',notes:'Concept stage — measure before designing',tasks:[
+      {id:uid(),title:'Measure printer footprint',done:false},
+      {id:uid(),title:'Measure table depth',done:false},
+      {id:uid(),title:'Sketch slide mechanism',done:false},
+    ]},
+  ];
+}
+
+function saveTasks(){localStorage.setItem('fm.tasks.v2',JSON.stringify(tasks))}
+function saveProjects(){localStorage.setItem('fm.projects.v2',JSON.stringify(projects))}
+
+/* Focus = first incomplete task */
+function focusTask(){return tasks.find(t=>!t.done)}
+
+/* Timer */
+function startTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t||!t.hasTimer)return;
+  clearInterval(timers[id]);
+  if(!t.remaining||t.remaining<=0)t.remaining=t.total;
+  t.end=Date.now()+t.remaining*1000;
+  t.running=true;
+  saveTasks();renderToday();
+  timers[id]=setInterval(()=>tickTask(id),1000);
+}
+
+function pauseTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  clearInterval(timers[id]);
+  if(t.end)t.remaining=Math.max(0,Math.round((t.end-Date.now())/1000));
+  t.running=false;
+  saveTasks();renderToday();
+}
+
+function resetTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  clearInterval(timers[id]);
+  t.running=false;t.remaining=t.total;t.end=null;
+  saveTasks();renderToday();
+}
+
+function tickTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t||!t.running)return;
+  t.remaining=Math.max(0,Math.round((t.end-Date.now())/1000));
+  if(t.remaining<=0){
+    clearInterval(timers[id]);t.running=false;
+    try{if(Notification.permission==='granted')new Notification(`${t.title} — time's up!`)}catch(e){}
+  }
+  saveTasks();renderFocus();renderTaskList();renderDayProgress();
+}
+
+function doneTask(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  clearInterval(timers[id]);
+  t.done=true;t.running=false;
+  saveTasks();renderToday();
+}
+
+/* Task CRUD */
+function addTask(){
+  const title=prompt('What do you need to do?');
+  if(!title||!title.trim())return;
+  const wantTimer=confirm('Add a countdown timer to this task?');
+  let minutes=25;
+  if(wantTimer){const m=prompt('How many minutes?','25');minutes=Math.max(1,parseInt(m)||25)}
+  tasks.push({id:uid(),title:title.trim(),done:false,hasTimer:wantTimer,minutes,total:minutes*60,remaining:minutes*60,running:false,end:null});
+  saveTasks();renderToday();
+}
+
+function toggleDone(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  clearInterval(timers[id]);
+  t.done=!t.done;t.running=false;
+  if(!t.done&&t.hasTimer){t.remaining=t.total;t.end=null}
+  saveTasks();renderToday();
+}
+
+function deleteTask(id){
+  clearInterval(timers[id]);
+  tasks=tasks.filter(x=>x.id!==id);
+  saveTasks();renderToday();
+}
+
+/* Drag & drop */
+let dragId=null;
+function dragStart(e,id){
+  dragId=id;e.dataTransfer.effectAllowed='move';
+  setTimeout(()=>document.querySelector(`[data-id="${id}"]`)?.classList.add('is-drag'),0);
+}
+function dragEnd(e,id){
+  document.querySelector(`[data-id="${id}"]`)?.classList.remove('is-drag');
+  document.querySelectorAll('.task-item').forEach(el=>el.classList.remove('drag-on'));
+}
+function dragOver(e,id){
+  e.preventDefault();
+  document.querySelectorAll('.task-item').forEach(el=>el.classList.remove('drag-on'));
+  if(dragId!==id)document.querySelector(`[data-id="${id}"]`)?.classList.add('drag-on');
+}
+function drop(e,tid){
+  e.preventDefault();
+  document.querySelectorAll('.task-item').forEach(el=>el.classList.remove('drag-on'));
+  if(!dragId||dragId===tid)return;
+  const fi=tasks.findIndex(x=>x.id===dragId),ti=tasks.findIndex(x=>x.id===tid);
+  if(fi<0||ti<0)return;
+  const[item]=tasks.splice(fi,1);tasks.splice(ti,0,item);
+  saveTasks();renderToday();
+}
+
+/* Projects */
+function addProject(){
+  const name=prompt('Project name?');if(!name||!name.trim())return;
+  const area=prompt('Area (e.g. Shop, CAD, House)','');
+  const notes=prompt('Short note (optional)','');
+  projects.unshift({id:uid(),name:name.trim(),status:'Active',area:(area||'').trim(),notes:(notes||'').trim(),tasks:[]});
+  saveProjects();renderProjects();
+}
+
+function addProjTask(pid){
+  const title=prompt('Task for this project?');if(!title||!title.trim())return;
+  const p=projects.find(x=>x.id===pid);if(!p)return;
+  p.tasks.push({id:uid(),title:title.trim(),done:false});
+  saveProjects();renderProjects();
+}
+
+function toggleProjTask(pid,tid){
+  const p=projects.find(x=>x.id===pid);if(!p)return;
+  const t=p.tasks.find(x=>x.id===tid);if(t)t.done=!t.done;
+  saveProjects();renderProjects();
+}
+
+function delProjTask(pid,tid){
+  const p=projects.find(x=>x.id===pid);if(!p)return;
+  p.tasks=p.tasks.filter(x=>x.id!==tid);
+  saveProjects();renderProjects();
+}
+
+function setProjStatus(pid,val){
+  const p=projects.find(x=>x.id===pid);if(p){p.status=val;saveProjects();renderProjects()}
+}
+
+function deleteProject(pid){
+  if(!confirm('Delete this project?'))return;
+  projects=projects.filter(x=>x.id!==pid);
+  saveProjects();renderProjects();
+}
+
+function projPct(p){return p.tasks.length?Math.round(p.tasks.filter(t=>t.done).length/p.tasks.length*100):0}
+
+/* Render: Focus card */
+function renderFocus(){
+  const t=focusTask();
+  const fTitle=document.getElementById('fTitle');
+  const fHint=document.getElementById('fHint');
+  const fTimer=document.getElementById('fTimer');
+  const fBarWrap=document.getElementById('fBarWrap');
+  const fBar=document.getElementById('fBar');
+  const fActions=document.getElementById('fActions');
+
+  if(!t){
+    fTitle.textContent=tasks.length?'All done — great work today':'Add a task to get started';
+    fHint.textContent='';fTimer.textContent='';fBarWrap.style.display='none';fActions.innerHTML='';
+    return;
+  }
+
+  fTitle.textContent=t.title;
+
+  if(t.hasTimer){
+    const pct=t.total>0?Math.min(100,Math.round((1-(t.remaining/t.total))*100)):0;
+    fTimer.textContent=fmt(t.remaining);
+    fHint.textContent=`${t.minutes} min · ${pct}% through`;
+    fBarWrap.style.display='';
+    fBar.style.width=`${pct}%`;
+    if(t.running){
+      fActions.innerHTML=`<button onclick="pauseTask('${t.id}')">&#9646;&#9646; Pause</button><button onclick="resetTask('${t.id}')">&#8635; Reset</button><button class="bo" onclick="doneTask('${t.id}')">&#10003; Done</button>`;
+    }else{
+      fActions.innerHTML=`<button class="bp" onclick="startTask('${t.id}')">&#9654; Start timer</button><button onclick="resetTask('${t.id}')">&#8635; Reset</button><button class="bo" onclick="doneTask('${t.id}')">&#10003; Done</button>`;
+    }
+  }else{
+    fTimer.textContent='';fBarWrap.style.display='none';
+    fHint.textContent='No timer — check it off when done';
+    fActions.innerHTML=`<button class="bo" onclick="doneTask('${t.id}')">&#10003; Mark done</button>`;
+  }
+}
+
+/* Render: Task list */
+function renderTaskList(){
+  const el=document.getElementById('taskList');
+  const empty=document.getElementById('taskEmpty');
+  if(!tasks.length){el.innerHTML='';empty.classList.remove('hidden');return}
+  empty.classList.add('hidden');
+  el.innerHTML=tasks.map(t=>{
+    const pct=t.hasTimer&&t.total>0?Math.min(100,Math.round((1-(t.remaining/t.total))*100)):0;
+    const bc=t.done?'done':t.running?'live':'';
+    return `<div class="task-item ${t.done?'faded':''}" data-id="${t.id}"
+      draggable="true"
+      ondragstart="dragStart(event,'${t.id}')"
+      ondragend="dragEnd(event,'${t.id}')"
+      ondragover="dragOver(event,'${t.id}')"
+      ondrop="drop(event,'${t.id}')">
+      <span class="drag-h" title="Drag to reorder">&#8942;&#8942;</span>
+      <div class="chk ${t.done?'on':''}" onclick="toggleDone('${t.id}')"></div>
+      <div class="task-body">
+        <div class="task-name ${t.done?'stk':''}">${esc(t.title)}</div>
+        ${t.hasTimer?`<span class="tbadge ${bc}">${t.done?'Done':fmt(t.remaining)}${t.running?' &middot; running':''}</span>`:''}
+      </div>
+      <button class="bd bs" onclick="deleteTask('${t.id}')">&#10005;</button>
+    </div>`;
+  }).join('');
+}
+
+/* Render: Day progress */
+function renderDayProgress(){
+  const done=tasks.filter(t=>t.done).length;
+  const total=tasks.length;
+  const pct=total?Math.round(done/total*100):0;
+  document.getElementById('dayPct').textContent=`${pct}%`;
+  document.getElementById('dayLbl').textContent=`${done} of ${total} complete`;
+  document.getElementById('dayBar').style.width=`${pct}%`;
+  const running=tasks.filter(t=>t.running).length;
+  document.getElementById('chips').innerHTML=[
+    `<span class="chip"><b>${total}</b> tasks</span>`,
+    `<span class="chip"><b>${done}</b> done</span>`,
+    total-done>0?`<span class="chip"><b>${total-done}</b> left</span>`:'',
+    running>0?`<span class="chip"><b>${running}</b> timer live</span>`:'',
+  ].filter(Boolean).join('');
+}
+
+function renderToday(){renderFocus();renderTaskList();renderDayProgress()}
+
+/* Render: Projects */
+function renderProjects(){
+  const el=document.getElementById('projGrid');
+  const empty=document.getElementById('projEmpty');
+  if(!projects.length){el.innerHTML='';empty.classList.remove('hidden');return}
+  empty.classList.add('hidden');
+  el.innerHTML=projects.map(p=>{
+    const pct=projPct(p);
+    const isOpen=!!openSet[p.id];
+    const sc={'Active':'sA','Parked':'sP','Done':'sD'}[p.status]||'sA';
+    const bc={'Active':'bA','Parked':'bP','Done':'bD'}[p.status]||'bA';
+    return `<div class="proj-card ${sc}">
+      <div class="proj-bar"><span style="width:${pct}%"></span></div>
+      <div class="proj-head" onclick="toggleOpen('${p.id}')">
+        <div>
+          <div class="proj-name">${esc(p.name)}</div>
+          <div class="proj-meta">${esc(p.area||'No area')}${p.notes?' &middot; '+esc(p.notes):''}</div>
+        </div>
+        <div class="proj-right">
+          <div class="pct-n">${pct}%</div>
+          <span class="badge ${bc}">${p.status}</span>
+          <span class="chev ${isOpen?'open':''}">&#9660;</span>
+        </div>
+      </div>
+      <div class="proj-tasks ${isOpen?'open':''}">
+        ${p.tasks.length
+          ?p.tasks.map(t=>`<div class="proj-task">
+              <div class="chk ${t.done?'on':''}" onclick="toggleProjTask('${p.id}','${t.id}')"></div>
+              <span class="pt-title ${t.done?'done':''}">${esc(t.title)}</span>
+              <button class="bd bs" onclick="delProjTask('${p.id}','${t.id}')">&#10005;</button>
+            </div>`).join('')
+          :'<div style="color:var(--muted);font-size:13px;padding:6px 0">No tasks yet</div>'
+        }
+        <div class="proj-acts">
+          <button onclick="addProjTask('${p.id}')">+ Task</button>
+          <select onchange="setProjStatus('${p.id}',this.value)">
+            <option value="Active" ${p.status==='Active'?'selected':''}>Active</option>
+            <option value="Parked" ${p.status==='Parked'?'selected':''}>Parked</option>
+            <option value="Done" ${p.status==='Done'?'selected':''}>Done</option>
+          </select>
+          <button class="bd" onclick="deleteProject('${p.id}')">Delete project</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleOpen(pid){openSet[pid]=!openSet[pid];renderProjects()}
+
+/* Day controls */
+function resetDayConfirm(){
+  if(!confirm('Clear all today\'s tasks?'))return;
+  Object.values(timers).forEach(clearInterval);timers={};
+  tasks=[];saveTasks();renderToday();
+}
+function markAllDone(){
+  Object.values(timers).forEach(clearInterval);timers={};
+  tasks.forEach(t=>{t.done=true;t.running=false});
+  saveTasks();renderToday();
+}
+
+/* Tab switch */
+function showTab(tab,btn){
+  document.getElementById('todayTab').classList.toggle('hidden',tab!=='today');
+  document.getElementById('projectsTab').classList.toggle('hidden',tab!=='projects');
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* Export */
+function exportData(){
+  const blob=new Blob([JSON.stringify({tasks,projects},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`focus-map-${new Date().toISOString().slice(0,10)}.json`;a.click();
+}
+
+/* Restore timers on reload */
+function restoreTimers(){
+  tasks.forEach(t=>{
+    if(t.running&&t.end){
+      t.remaining=Math.max(0,Math.round((t.end-Date.now())/1000));
+      if(t.remaining>0)timers[t.id]=setInterval(()=>tickTask(t.id),1000);
+      else{t.running=false;t.remaining=0}
+    }
+  });
+}
+
+/* PWA */
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBtn').style.display='block'});
+async function installApp(){
+  if(!installPrompt){alert('On iPhone: open in Safari → Share → Add to Home Screen.');return}
+  installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBtn').style.display='none';
+}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+
+/* Init */
+setDate();setInterval(setDate,60000);
+restoreTimers();
+renderToday();
+renderProjects();
+</script>
 </body>
 </html>

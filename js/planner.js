@@ -1,0 +1,2 @@
+export function suggestedProject(projects,today,projectRank){const focusIds=new Set(today.focus.map(f=>f.projectId));return projects.filter(p=>!focusIds.has(p.id)&&['Doing','Ready'].includes(p.status)).sort((a,b)=>projectRank(a)-projectRank(b))[0]}
+export function attentionItems(projects,today){return [...today.attention.map(text=>({title:text,detail:'Timer or process needs your attention.'})),...projects.filter(p=>p.status==='Blocked').map(p=>({title:p.name,detail:p.blocker||p.next||'Blocked project needs a decision.'}))]}

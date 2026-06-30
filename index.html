@@ -1,157 +1,107 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Project Map</title>
-<meta name="theme-color" content="#0f1115" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="Project Map" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icons/icon-192.png" />
-<style>
-:root{--bg:#0f1115;--panel:#171a21;--panel2:#20242d;--panel3:#11151d;--text:#eef1f5;--muted:#9aa4b2;--line:#313744;--accent:#7aa2ff;--ok:#44c47a;--warn:#f0b84f;--bad:#ee6b6e;--hold:#9b8cff}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}header{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(15,17,21,.94);backdrop-filter:blur(8px);z-index:5}h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px}.wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;padding:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}.form{display:grid;gap:10px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:12px;color:var(--muted)}input,select,textarea,button{width:100%;border-radius:10px;border:1px solid var(--line);background:#10131a;color:var(--text);padding:10px;font:inherit}textarea{min-height:74px;resize:vertical}button{cursor:pointer;background:var(--accent);border:0;color:#071022;font-weight:800;touch-action:manipulation}.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#3a171b;color:#ffd9db;border:1px solid #653035}.ok{background:#17351f;color:#c9f7d9;border:1px solid #295e37}.board{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:410px;padding:10px}.col h2{font-size:14px;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}.count{color:var(--muted);font-weight:500}.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px;margin-bottom:10px}.card h3{font-size:14px;margin:0 0 7px}.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tag{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 7px;color:var(--muted)}.prio-High{border-color:var(--bad);color:#ffc7c9}.prio-Medium{border-color:var(--warn);color:#ffe0a0}.prio-Low{border-color:var(--ok);color:#bff2d2}.next{font-size:13px;color:#dce6ff;border-left:3px solid var(--accent);padding-left:8px;margin-top:8px}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.actions button{padding:7px;font-size:12px;flex:1;min-width:88px}.toolbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}.toolbar input{max-width:320px}.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.node{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--panel2);min-height:86px}.node b{display:block;font-size:13px;margin-bottom:6px}.node.Ready{box-shadow:inset 0 0 0 2px var(--accent)}.node.Doing{box-shadow:inset 0 0 0 2px var(--warn)}.node.Done{box-shadow:inset 0 0 0 2px var(--ok)}.node.Blocked{box-shadow:inset 0 0 0 2px var(--bad)}.node.Parked{box-shadow:inset 0 0 0 2px var(--hold)}.tabs{display:flex;gap:8px;margin-bottom:12px}.tab{width:auto;padding:9px 12px}.hidden{display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{font-size:20px}.today-grid{display:grid;gap:16px}.today-section{background:var(--panel3);border:1px solid var(--line);border-radius:14px;padding:14px}.today-section h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}.today-section.now{border-color:var(--accent)}.today-section.running{border-color:var(--warn)}.today-section.attn{border-color:var(--bad)}.today-section.next-stop{border-color:var(--ok)}.today-section.later{border-color:var(--hold)}.running-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.timer-display{font-size:28px;font-weight:900;margin:8px 0;color:var(--text);letter-spacing:.5px}.progressbar{height:10px;border-radius:999px;background:#10131a;border:1px solid var(--line);overflow:hidden;margin-top:8px}.progressbar span{display:block;height:100%;width:0%;background:var(--ok);transition:width .2s ease}.process-progress span{background:var(--accent)}.checkline{display:flex;gap:8px;align-items:center;margin:8px 0;color:var(--text);font-size:14px}.checkline input{width:auto}.mission{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mission-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.brain-dump{display:grid;gap:8px}.footer{padding:12px 16px;color:var(--muted);font-size:12px}@media(max-width:900px){header{align-items:flex-start;flex-direction:column;padding:14px 14px}.wrap{grid-template-columns:1fr;padding:10px}.board{grid-template-columns:1fr;overflow-x:visible}.stats,.mission{grid-template-columns:repeat(2,1fr)}.toolbar{flex-direction:column;align-items:stretch}.toolbar input{max-width:none}.tabs{position:sticky;top:78px;z-index:4;background:var(--bg);padding:8px 0}.row{grid-template-columns:1fr}.actions button{min-height:40px}input,select,textarea,button{font-size:16px}}@media(max-width:520px){.stats,.mission{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header><div><h1>Project Map</h1><div class="sub">Projects live separately. Today is for what deserves attention now.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="installBtn" class="ghost" style="display:none" onclick="installApp()">Install app</button><button class="ghost" onclick="exportData()">Export backup</button></div></header>
-<div class="wrap">
-<section class="panel">
-  <h2 style="margin:0 0 12px;font-size:16px">Add / edit project</h2>
-  <form class="form" id="form">
-    <input type="hidden" id="id">
-    <div><label>Project name</label><input id="name" required placeholder="Printer table sliding top"></div>
-    <div class="row"><div><label>Status</label><select id="status"><option>Ready</option><option>Doing</option><option>Blocked</option><option>Parked</option><option>Done</option></select></div><div><label>Priority</label><select id="priority"><option>High</option><option>Medium</option><option>Low</option></select></div></div>
-    <div class="row"><div><label>Time estimate</label><input id="time" placeholder="1.5 hr"></div><div><label>Area</label><input id="area" placeholder="Shop / house / CAD"></div></div>
-    <div><label>Next physical action</label><input id="next" placeholder="Measure printer table width"></div>
-    <div><label>Blocker / waiting on</label><input id="blocker" placeholder="Magnets arriving"></div>
-    <div><label>Notes</label><textarea id="notes" placeholder="Constraints, hardware, rough idea..."></textarea></div>
-    <button type="submit">Save project</button>
-    <button type="button" class="ghost" onclick="clearForm()">Clear</button>
-  </form>
-</section>
-<main>
-  <div class="tabs"><button class="tab ghost" onclick="showTab('today')">Today</button><button class="tab ghost" onclick="showTab('board')">Board</button><button class="tab ghost" onclick="showTab('map')">Map</button></div>
-  <div class="stats" id="stats"></div>
-  <div class="toolbar"><input id="search" placeholder="Search projects..." oninput="render()"><button class="ghost" onclick="seedDefaults()">Load your current projects</button><button class="danger" onclick="resetAll()">Reset projects</button></div>
+import { today, saveToday } from './todayStorage.js';
+import { renderToday } from './todayRender.js';
 
-  <section id="todayView" class="panel">
-    <div class="today-grid">
-      <div class="today-section now">
-        <h2>Mission Control <span class="small" id="currentTime"></span></h2>
-        <div class="mission">
-          <div class="mission-card"><div class="small">Now</div><b id="missionNow">Swim</b></div>
-          <div class="mission-card"><div class="small">Running</div><b id="missionRunning">0 active</b></div>
-          <div class="mission-card"><div class="small">Today</div><b id="missionPct">0%</b><div class="progressbar"><span id="missionProgressBar"></span></div></div>
-        </div>
-      </div>
+const planListEl = document.getElementById('planList');
 
-      <div class="today-section now">
-        <h2>Right Now <button class="ghost" style="width:auto;padding:6px 9px" onclick="editNow()">Edit</button></h2>
-        <article class="card">
-          <h3 id="nowTitle">Swim</h3>
-          <div class="small" id="nowSub">Estimated 45 min</div>
-          <div id="nowTimer" class="timer-display">45:00</div>
-          <div class="progressbar process-progress"><span id="nowBar"></span></div>
-          <div class="actions"><button class="ghost" onclick="startTimer('now')">Start</button><button class="ghost" onclick="pauseTimer('now')">Pause</button><button class="ghost" onclick="resetTimer('now')">Reset</button><button onclick="completeItem('nowDone')">Complete</button></div>
-        </article>
-      </div>
+const typeLabels = { action:'Right Now', running:'Running', errand:'Next Stop', later:'Later', waiting:'Waiting' };
 
-      <div class="today-section running">
-        <h2>Running <button class="ghost" style="width:auto;padding:6px 9px" onclick="addProcessPrompt()">Add running item</button></h2>
-        <div class="running-grid" id="runningGrid"></div>
-      </div>
+export function renderPlanList() {
+  planListEl.innerHTML = '';
+  today.planned.forEach(item => {
+    const row = document.createElement('div');
+    row.className = 'plan-row';
 
-      <div class="today-section attn" id="attentionSection" style="display:none">
-        <h2>Attention Required <button class="ghost" style="width:auto;padding:6px 9px" onclick="clearAttention()">Clear</button></h2>
-        <div id="attentionList"></div>
-      </div>
+    row.innerHTML = `
+      <button class="ghost type-cycle" onclick="cyclePlanType('${item.id}')">${typeLabels[item.type] || 'Later'}</button>
+      <input type="text" value="${item.name}" oninput="updatePlanName('${item.id}', this.value)" />
+      <button class="ghost" onclick="removePlanItem('${item.id}')">Remove</button>
+    `;
 
-      <div class="today-section next-stop">
-        <h2>Next Stop</h2>
-        <div class="card">
-          <h3>Town Trip</h3>
-          <div class="small">One outing. Multiple completions.</div>
-          <div id="errandList"></div>
-          <div class="actions"><button class="ghost" onclick="addErrandPrompt()">Add errand</button><button class="ghost" onclick="resetErrands()">Reset errands</button></div>
-        </div>
-      </div>
+    planListEl.appendChild(row);
+  });
+}
 
-      <div class="today-section later">
-        <h2>Later Today</h2>
-        <article class="card"><h3>TrainingPeaks</h3><div class="small">Workout sync coming soon. Manual placeholder for now.</div><div class="actions"><button class="ghost" onclick="setTrainingPrompt()">Set workout</button><button onclick="completeItem('trainingDone')">Complete</button></div><div class="next" id="trainingText">No workout loaded.</div></article>
-      </div>
+export function cyclePlanType(id){
+  const order = ['action','running','errand','later','waiting'];
+  const labels = { action:'Right Now', running:'Running', errand:'Next Stop', later:'Later', waiting:'Waiting' };
+  const item = today.planned.find(x => x.id === id);
+  if(!item) return;
+  const current = order.indexOf(item.type || 'later');
+  item.type = order[(current + 1) % order.length];
+  saveToday();
+  renderPlanList();
+}
 
-      <div class="today-section">
-        <h2>Brain Dump Builder</h2>
-        <div class="brain-dump"><textarea id="brainDump" placeholder="Paste today's messy list here. Example: swim, battery, coffee, dog food, bread, run later"></textarea><button onclick="buildTodayFromDump()">Build Today</button><div class="small">This creates errands/running items from loose text. Basic local parser for now.</div></div>
-      </div>
+export function applyPlanToToday() {
+  if (!today.planned || today.planned.length === 0) return;
 
-      <div class="today-section">
-        <h2>Today Progress</h2>
-        <div class="small" id="todayProgressText">Today progress: 0%</div>
-        <div class="progressbar"><span id="todayProgressBar"></span></div>
-        <div class="actions"><button class="ghost" onclick="resetTodayOnly()">Reset today</button><button class="ok" onclick="completeDay()">Mark day complete</button></div>
-      </div>
-    </div>
-  </section>
+  let rightNowSet = false;
+  today.planned = today.planned.filter(item => {
+    switch(item.type) {
+      case 'action':
+        if (!rightNowSet) {
+          today.now = item.name;
+          rightNowSet = true;
+          return false; // remove from plan after applying
+        }
+        return true; // keep if multiple action items after first
+      case 'running':
+        if (!today.running) today.running = [];
+        today.running.push({ id: item.id, name: item.name, progress: 0 });
+        return false;
+      case 'errand':
+        if (!today.errands) today.errands = [];
+        today.errands.push({ id: item.id, name: item.name, done: false });
+        return false;
+      case 'later':
+        if (!today.later) today.later = '';
+        if (today.later.length > 0) today.later += '\n';
+        today.later += item.name;
+        return false;
+      case 'waiting':
+        // If waiting section exists, add item, else keep in plan
+        if (today.waiting) {
+          today.waiting.push({ id: item.id, name: item.name });
+          return false;
+        }
+        return true;
+      default:
+        return true;
+    }
+  });
 
-  <section id="boardView" class="board hidden"></section>
-  <section id="mapView" class="panel hidden"><h2 style="font-size:16px;margin-top:0">Visual map</h2><div class="map" id="map"></div></section>
-</main>
-</div>
-<div class="footer">Data saves locally in this browser using localStorage. Export a backup before clearing browser data.</div>
-<script>
-const statuses=['Ready','Doing','Blocked','Parked','Done'];
-let projects=JSON.parse(localStorage.getItem('projectMap.v1')||'[]');
-const defaultToday={now:{title:'Swim',minutes:45,remaining:2700,total:2700,running:false,end:null,done:false},processes:[{id:'bread',title:'Bread',status:'Not started',minutes:240,remaining:14400,total:14400,running:false,end:null,done:false},{id:'x1c',title:'X1C Printer',status:'Idle',minutes:180,remaining:10800,total:10800,running:false,end:null,done:false},{id:'a1',title:'A1 Printer',status:'Idle',minutes:180,remaining:10800,total:10800,running:false,end:null,done:false},{id:'dryer',title:'Filament Dryer',status:'Idle',minutes:360,remaining:21600,total:21600,running:false,end:null,done:false}],errands:[{id:'battery',title:'Trailer battery',done:false},{id:'batteryshop',title:'Battery shop inspection',done:false},{id:'coffee',title:'Coffee beans',done:false},{id:'dogfood',title:'Dog food',done:false}],attention:[],training:'No workout loaded.',trainingDone:false,dayDone:false};
-let today=loadToday();
-let timerIntervals={};
-function loadToday(){const saved=JSON.parse(localStorage.getItem('projectMap.today.v2')||'null');return saved?mergeToday(saved):structuredClone(defaultToday)}
-function mergeToday(saved){return {...structuredClone(defaultToday),...saved,now:{...defaultToday.now,...(saved.now||{})},processes:saved.processes||structuredClone(defaultToday.processes),errands:saved.errands||structuredClone(defaultToday.errands),attention:saved.attention||[]}}
-function saveToday(){localStorage.setItem('projectMap.today.v2',JSON.stringify(today))}
-function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random())}
-function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
-function formatSeconds(total){total=Math.max(0,Math.floor(total));const h=Math.floor(total/3600),m=Math.floor((total%3600)/60),s=total%60;if(h>0)return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
-function formatTime(){document.getElementById('currentTime').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}
-function processById(id){return today.processes.find(p=>p.id===id)}
-function getTimerObj(id){return id==='now'?today.now:processById(id)}
-function startTimer(id){const obj=getTimerObj(id);if(!obj)return;clearInterval(timerIntervals[id]);if(!obj.remaining||obj.remaining<=0)obj.remaining=obj.total||obj.minutes*60;obj.total=obj.total||obj.minutes*60;obj.end=Date.now()+obj.remaining*1000;obj.running=true;if(id!=='now')obj.status='Running';saveToday();renderToday();timerIntervals[id]=setInterval(()=>tickTimer(id),1000)}
-function pauseTimer(id){const obj=getTimerObj(id);if(!obj)return;clearInterval(timerIntervals[id]);if(obj.end)obj.remaining=Math.max(0,Math.round((obj.end-Date.now())/1000));obj.running=false;if(id!=='now'&&!obj.done)obj.status='Paused';saveToday();renderToday()}
-function resetTimer(id){const obj=getTimerObj(id);if(!obj)return;clearInterval(timerIntervals[id]);obj.running=false;obj.done=false;obj.total=(obj.minutes||45)*60;obj.remaining=obj.total;obj.end=null;if(id!=='now')obj.status=id==='bread'?'Not started':'Idle';saveToday();renderToday()}
-function tickTimer(id){const obj=getTimerObj(id);if(!obj||!obj.running)return;obj.remaining=Math.max(0,Math.round((obj.end-Date.now())/1000));if(obj.remaining<=0){clearInterval(timerIntervals[id]);obj.running=false;if(id!=='now')obj.status='Attention required';addAttention(`${obj.title} finished`)}saveToday();renderToday(false)}
-function addAttention(text){if(!today.attention.includes(text))today.attention.push(text);saveToday()}
-function clearAttention(){today.attention=[];saveToday();renderToday()}
-function completeItem(key){if(key==='nowDone'){today.now.done=true;today.now.running=false;clearInterval(timerIntervals.now)}else if(key==='trainingDone'){today.trainingDone=true}else{const p=processById(key);if(p){p.done=true;p.running=false;p.status='Done';clearInterval(timerIntervals[p.id])}}saveToday();renderToday()}
-function editNow(){const title=prompt('Right Now task name',today.now.title);if(!title)return;const minutes=Number(prompt('Minutes',Math.round((today.now.total||2700)/60))||45);today.now={title:title.trim(),minutes,remaining:minutes*60,total:minutes*60,running:false,end:null,done:false};saveToday();renderToday()}
-function addProcessPrompt(){const title=prompt('Running item name, example Resin Cure');if(!title)return;const minutes=Number(prompt('Minutes',60)||60);today.processes.push({id:uid(),title:title.trim(),status:'Idle',minutes,remaining:minutes*60,total:minutes*60,running:false,end:null,done:false});saveToday();renderToday()}
-function deleteProcess(id){today.processes=today.processes.filter(p=>p.id!==id);clearInterval(timerIntervals[id]);saveToday();renderToday()}
-function addErrandPrompt(){const title=prompt('Errand / stop name');if(!title)return;today.errands.push({id:uid(),title:title.trim(),done:false});saveToday();renderToday()}
-function toggleErrand(id,checked){const e=today.errands.find(x=>x.id===id);if(e)e.done=checked;saveToday();renderToday()}
-function resetErrands(){today.errands.forEach(e=>e.done=false);saveToday();renderToday()}
-function setTrainingPrompt(){const txt=prompt('TrainingPeaks placeholder',today.training||'');today.training=txt||'No workout loaded.';today.trainingDone=false;saveToday();renderToday()}
-function buildTodayFromDump(){const text=document.getElementById('brainDump').value.toLowerCase();if(!text.trim())return;if(text.includes('swim')){today.now={title:'Swim',minutes:45,remaining:2700,total:2700,running:false,end:null,done:false}}if(text.includes('bread')&&!today.processes.some(p=>p.title.toLowerCase().includes('bread'))){today.processes.unshift({id:'bread-'+uid(),title:'Bread',status:'Not started',minutes:240,remaining:14400,total:14400,running:false,end:null,done:false})}['battery','coffee','dog food','beans'].forEach(word=>{if(text.includes(word)){const title=word==='beans'?'Coffee beans':word==='battery'?'Trailer battery':word;if(!today.errands.some(e=>e.title.toLowerCase()===title))today.errands.push({id:uid(),title,done:false})}});if(text.includes('run'))today.training='Run later';if(text.includes('ride'))today.training='Ride later';saveToday();renderToday()}
-function resetTodayOnly(){if(!confirm('Reset today dashboard?'))return;Object.values(timerIntervals).forEach(clearInterval);timerIntervals={};today=structuredClone(defaultToday);saveToday();renderToday()}
-function completeDay(){today.dayDone=true;today.now.done=true;today.trainingDone=true;today.errands.forEach(e=>e.done=true);today.processes.forEach(p=>{if(!p.running)p.done=true});saveToday();renderToday()}
-function pctFor(obj){const total=obj.total||obj.minutes*60||1;const done=Math.max(0,total-(obj.remaining||0));return obj.done?100:Math.min(100,Math.round(done/total*100))}
-function dayProgress(){const items=[today.now.done,today.trainingDone,...today.errands.map(e=>e.done),...today.processes.map(p=>p.done)];const done=items.filter(Boolean).length;return items.length?Math.round(done/items.length*100):0}
-function renderToday(updateStatic=true){formatTime();document.getElementById('nowTitle').textContent=today.now.title;document.getElementById('nowSub').textContent=`Estimated ${today.now.minutes} min${today.now.done?' · Complete':''}`;document.getElementById('nowTimer').textContent=formatSeconds(today.now.remaining);document.getElementById('nowBar').style.width=`${pctFor(today.now)}%`;document.getElementById('missionNow').textContent=today.now.done?'Complete':today.now.title;const active=today.processes.filter(p=>p.running).length;document.getElementById('missionRunning').textContent=`${active} active`;const pct=dayProgress();document.getElementById('missionPct').textContent=`${pct}%`;document.getElementById('missionProgressBar').style.width=`${pct}%`;document.getElementById('todayProgressText').textContent=`Today progress: ${pct}%`;document.getElementById('todayProgressBar').style.width=`${pct}%`;document.getElementById('runningGrid').innerHTML=today.processes.map(p=>`<article class="card"><h3>${esc(p.title)}</h3><div class="small">${esc(p.status)}${p.done?' · Complete':''}</div><div class="timer-display">${formatSeconds(p.remaining)}</div><div class="progressbar process-progress"><span style="width:${pctFor(p)}%"></span></div><div class="actions"><button class="ghost" onclick="startTimer('${p.id}')">Start</button><button class="ghost" onclick="pauseTimer('${p.id}')">Pause</button><button class="ghost" onclick="resetTimer('${p.id}')">Reset</button><button onclick="completeItem('${p.id}')">Done</button><button class="danger" onclick="deleteProcess('${p.id}')">Delete</button></div></article>`).join('');document.getElementById('errandList').innerHTML=today.errands.map(e=>`<label class="checkline"><input type="checkbox" ${e.done?'checked':''} onchange="toggleErrand('${e.id}',this.checked)"> ${esc(e.title)}</label>`).join('');document.getElementById('trainingText').textContent=today.training+(today.trainingDone?' · Complete':'');document.getElementById('attentionSection').style.display=today.attention.length?'block':'none';document.getElementById('attentionList').innerHTML=today.attention.map(a=>`<div class="card"><b>${esc(a)}</b><div class="small">Needs your attention next time you check in.</div></div>`).join('')}
-function restoreRunningTimers(){['now',...today.processes.map(p=>p.id)].forEach(id=>{const obj=getTimerObj(id);if(obj&&obj.running){tickTimer(id);timerIntervals[id]=setInterval(()=>tickTimer(id),1000)}})}
-function save(){localStorage.setItem('projectMap.v1',JSON.stringify(projects));render()}
-function seedDefaults(){projects=[{id:uid(),name:'Hang hats on wall',status:'Ready',priority:'High',time:'1–1.5 hr',area:'House',next:'Lay out mounts, mark wall, install all mounts',blocker:'',notes:'Custom mounts are already built.'},{id:uid(),name:'Patio umbrella mount final ASA-CF',status:'Doing',priority:'High',time:'Revision + print',area:'CAD / printer',next:'Make minor revision, slice ASA-CF, start final print',blocker:'',notes:'Design is mostly finished; needs final material print.'},{id:uid(),name:'SpaceMouse',status:'Doing',priority:'High',time:'Open-ended',area:'Electronics',next:'Confirm board flashes and sensor/button response',blocker:'Troubleshooting',notes:'Keep on list until working.'},{id:uid(),name:'X1C exhaust',status:'Blocked',priority:'Medium',time:'30–60 min install',area:'Printer',next:'Install magnets when they arrive',blocker:'Waiting on magnets',notes:'Parts printed.'},{id:uid(),name:'Desk cable management',status:'Ready',priority:'Medium',time:'2–3 hr',area:'Desk',next:'Take before photo, unplug one zone, route power first',blocker:'',notes:'Bothersome visual clutter; avoid starting unless enough time.'},{id:uid(),name:'Printer table sliding top system',status:'Parked',priority:'Medium',time:'Explore only',area:'Shop / CAD',next:'Measure printer footprint and table depth',blocker:'Concept stage',notes:'Goal: pull printers out, organize exhaust, improve access.'},{id:uid(),name:'Laundry basket hallway hangers',status:'Parked',priority:'Low',time:'Simple design',area:'House',next:'Measure basket lip and hallway mounting space',blocker:'Concept stage',notes:'Keep simple. Do not overbuild.'}];save()}
-function render(){const q=document.getElementById('search').value.toLowerCase();const filtered=projects.filter(p=>[p.name,p.status,p.priority,p.area,p.next,p.blocker,p.notes].join(' ').toLowerCase().includes(q));document.getElementById('stats').innerHTML=[['Total',projects.length],['Doing',projects.filter(p=>p.status==='Doing').length],['Blocked',projects.filter(p=>p.status==='Blocked').length],['Done',projects.filter(p=>p.status==='Done').length]].map(s=>`<div class="stat"><div class="small">${s[0]}</div><b>${s[1]}</b></div>`).join('');document.getElementById('boardView').innerHTML=statuses.map(st=>`<div class="col"><h2>${st}<span class="count">${filtered.filter(p=>p.status===st).length}</span></h2>${filtered.filter(p=>p.status===st).map(card).join('')}</div>`).join('');document.getElementById('map').innerHTML=filtered.map(p=>`<div class="node ${p.status}"><b>${esc(p.name)}</b><span class="tag prio-${p.priority}">${p.priority}</span><div class="small" style="margin-top:8px">${esc(p.status)} · ${esc(p.area||'No area')}</div></div>`).join('')}
-function card(p){return `<article class="card"><h3>${esc(p.name)}</h3><div class="meta"><span class="tag prio-${p.priority}">${p.priority}</span><span class="tag">${p.time||'No estimate'}</span><span class="tag">${p.area||'No area'}</span></div>${p.next?`<div class="next">${esc(p.next)}</div>`:''}${p.blocker?`<p class="small"><b>Blocker:</b> ${esc(p.blocker)}</p>`:''}${p.notes?`<p class="small">${esc(p.notes)}</p>`:''}<div class="actions"><button class="ghost" onclick="edit('${p.id}')">Edit</button><button class="ghost" onclick="move('${p.id}',1)">Move →</button><button class="danger" onclick="del('${p.id}')">Delete</button></div></article>`}
-document.getElementById('form').onsubmit=e=>{e.preventDefault();const id=document.getElementById('id').value||uid();const p={id,name:name.value.trim(),status:status.value,priority:priority.value,time:time.value.trim(),area:area.value.trim(),next:next.value.trim(),blocker:blocker.value.trim(),notes:notes.value.trim()};projects=projects.filter(x=>x.id!==id).concat(p);clearForm();save()};
-function edit(id){const p=projects.find(x=>x.id===id);['id','name','status','priority','time','area','next','blocker','notes'].forEach(k=>document.getElementById(k).value=p[k]||'');window.scrollTo({top:0,behavior:'smooth'})}
-function move(id,dir){const p=projects.find(x=>x.id===id);let i=statuses.indexOf(p.status);p.status=statuses[Math.min(statuses.length-1,Math.max(0,i+dir))];save()}
-function del(id){projects=projects.filter(p=>p.id!==id);save()}
-function clearForm(){document.getElementById('form').reset();document.getElementById('id').value=''}
-function resetAll(){if(confirm('Delete all projects from this browser?')){projects=[];save()}}
-function showTab(t){document.getElementById('todayView').classList.toggle('hidden',t!=='today');document.getElementById('boardView').classList.toggle('hidden',t!=='board');document.getElementById('mapView').classList.toggle('hidden',t!=='map')}
-function exportData(){const blob=new Blob([JSON.stringify({projects,today},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='project-map-backup.json';a.click()}
-if(!projects.length) seedDefaults(); else render();showTab('today');renderToday();restoreRunningTimers();setInterval(formatTime,15000);
-let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBtn').style.display='block'});async function installApp(){if(!installPrompt){alert('On iPhone: open in Safari, tap Share, then Add to Home Screen.');return}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBtn').style.display='none'}if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}))}
-</script>
-</body>
-</html>
+  saveToday();
+  renderToday();
+  renderPlanList();
+}
+
+export function updatePlanName(id, value) {
+  const item = today.planned.find(x => x.id === id);
+  if (!item) return;
+  item.name = value;
+  saveToday();
+}
+
+export function removePlanItem(id) {
+  today.planned = today.planned.filter(x => x.id !== id);
+  saveToday();
+  renderPlanList();
+}
+
+export function addPlanItem() {
+  const newItem = {
+    id: Date.now().toString(),
+    name: '',
+    type: 'later'
+  };
+  today.planned.push(newItem);
+  saveToday();
+  renderPlanList();
+}
+
+// Expose functions to global scope for inline event handlers
+window.cyclePlanType = cyclePlanType;
+window.applyPlanToToday = applyPlanToToday;
+window.updatePlanName = updatePlanName;
+window.removePlanItem = removePlanItem;
+window.addPlanItem = addPlanItem;
